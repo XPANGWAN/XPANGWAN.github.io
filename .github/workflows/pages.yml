@@ -45,8 +45,8 @@ jobs:
           html = html.replace("<title>WebKitty</title>", "<title>XPWOBKOT</title>", 1)
           # Rename only user-facing text and accessible labels; keep upstream links and code identifiers intact.
           import re
-          html = re.sub(r">(\\s*[^<>]*?)WebKitty([^<>]*?\\s*<)", lambda m: ">" + m.group(1) + "XPWOBKOT" + m.group(2), html)
-          html = re.sub(r'((?:aria-label|title)=["\\'][^"\\']*)WebKitty([^"\\']*["\\'])', lambda m: m.group(1) + "XPWOBKOT" + m.group(2), html)
+          html = re.sub(r">(\s*[^<>]*?)WebKitty([^<>]*?\s*<)", lambda m: ">" + m.group(1) + "XPWOBKOT" + m.group(2), html)
+          html = re.sub(r"""((?:aria-label|title)=["'][^"']*)WebKitty([^"']*["'])""", lambda m: m.group(1) + "XPWOBKOT" + m.group(2), html)
           # Keep the upstream HTTPS warning, but never redirect users to the upstream author's host.
           upstream_redirect = """        // redirect to http request
                   var goToHttps = localStorage.getItem("dontHTTPS") != "1";
