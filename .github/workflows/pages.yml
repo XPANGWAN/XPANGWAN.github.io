@@ -205,12 +205,12 @@ jobs:
             function applyXpBranding() {
               var cacheButton = document.querySelector("#updateCache");
               if (cacheButton) {
-                cacheButton.textContent = "XP CACHE";
-                cacheButton.setAttribute("aria-label", "XP CACHE");
-                cacheButton.setAttribute("title", "XP CACHE");
+                if (cacheButton.textContent !== "XP CACHE") cacheButton.textContent = "XP CACHE";
+                if (cacheButton.getAttribute("aria-label") !== "XP CACHE") cacheButton.setAttribute("aria-label", "XP CACHE");
+                if (cacheButton.getAttribute("title") !== "XP CACHE") cacheButton.setAttribute("title", "XP CACHE");
               }
               var aboutHeading = document.querySelector("#about-popup > h2");
-              if (aboutHeading) aboutHeading.textContent = "ABOUT XP";
+              if (aboutHeading && aboutHeading.textContent !== "ABOUT XP") aboutHeading.textContent = "ABOUT XP";
             }
             applyXpBranding();
             document.addEventListener("DOMContentLoaded", applyXpBranding);
