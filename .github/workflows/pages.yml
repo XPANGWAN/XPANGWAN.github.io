@@ -65,7 +65,8 @@ jobs:
             }
             enforceTitle();
             var head = document.head || document.documentElement;
-            new MutationObserver(enforceTitle).observe(head, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:["content"]});
+            var titleNode = document.querySelector("title") || head;
+            new MutationObserver(enforceTitle).observe(titleNode, {subtree:true, childList:true, characterData:true});
             document.addEventListener("DOMContentLoaded", enforceTitle);
           })();
           </script>
