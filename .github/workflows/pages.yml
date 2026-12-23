@@ -310,6 +310,18 @@ jobs:
           cache_page.write_text(cache_html, encoding="utf-8")
 
           PY
+      - name: Make XP WOBKOT the root homepage
+        working-directory: source
+        run: |
+          # Keep the patched WebKitty host available under /webkitty/.
+          mkdir -p dist/webkitty
+          find dist -mindepth 1 -maxdepth 1 ! -name xp-dashboard ! -name webkitty -exec mv {} dist/webkitty/ \\\;
+          # Publish the XP WOBKOT landing page and its own assets at the domain root.
+          cp -a dist/xp-dashboard/. dist/
+          rm -rf dist/xp-dashboard
+          test -f dist/index.html
+          test -f dist/assets/app.js
+          test -f dist/webkitty/index.html
       - name: Upload host
         uses: actions/upload-pages-artifact@v3
         with:
