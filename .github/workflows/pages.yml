@@ -315,7 +315,11 @@ jobs:
         run: |
           # Keep the patched WebKitty host available under /webkitty/.
           mkdir -p dist/webkitty
-          find dist -mindepth 1 -maxdepth 1 ! -name xp-dashboard ! -name webkitty -exec mv {} dist/webkitty/ \\\;
+          for item in dist/*; do
+            [ -e "$item" ] || continue
+            case "$item" in dist/xp-dashboard|dist/webkitty) continue ;; esac
+            mv "$item" dist/webkitty/
+          done
           # Publish the XP WOBKOT landing page and its own assets at the domain root.
           cp -a dist/xp-dashboard/. dist/
           rm -rf dist/xp-dashboard
