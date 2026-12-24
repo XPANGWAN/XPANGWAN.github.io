@@ -278,7 +278,13 @@ jobs:
               html = html.replace("</body>", xp_cache_branding + "\n</body>", 1)
 
           if 'id="xp-wobkot-fw1404"' not in html:
-              html = html.replace("</body>", note + "\n</body>", 1)
+              # Insert before the real closing body tag. The cache-branding script contains
+              # the literal text "</body>" inside a JavaScript comment, so replace() would
+              # otherwise inject this HTML note into the script and trigger Unexpected token '<'.
+              body_close = html.rfind("</body>")
+              if body_close < 0:
+                  raise SystemExit("WebKitty body closing tag not found; refusing to publish the firmware note.")
+              html = html[:body_close] + note + "\n" + html[body_close:]
           p.write_text(html, encoding="utf-8")
 
           # The actual caching screen is a separate cache.html page, not the Update Cache button.
