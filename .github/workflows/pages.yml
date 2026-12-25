@@ -223,7 +223,7 @@ jobs:
               if "</head>" not in html:
                   raise SystemExit("WebKitty index.html has no closing head tag; refusing to publish the theme.")
               html = html.replace("</head>", pink_theme + "\n</head>", 1)
-# Add the XP project owner directly inside WebKitty's visible About > Credits list.
+          # Add the XP project owner directly inside WebKitty's visible About > Credits list.
           owner_credit = """
           <div id="xp-wobkot-owner-credit" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;margin:1rem 0 .5rem;padding:.85rem 1rem;text-align:center;background:rgba(244,114,182,.09);border:1px solid rgba(244,114,182,.42);border-radius:12px">
             <strong style="color:#f472b6;font-size:1rem;letter-spacing:.04em">XPANGWAN</strong>
@@ -238,7 +238,7 @@ jobs:
                   raise SystemExit("WebKitty About Credits list anchor not found; refusing to publish without visible XPANGWAN credit.")
               html = html.replace(credit_anchor, credit_anchor + "\n" + owner_credit, 1)
 
-# XP branding: target the exact upstream controls and override the upstream blue cache styling.
+          # XP branding: target the exact upstream controls and override the upstream blue cache styling.
           xp_cache_branding = """
           <style id="xp-cache-branding-style">
             #updateCache { background:#ec4899 !important; color:#170811 !important; border:1px solid #f472b6 !important; }
