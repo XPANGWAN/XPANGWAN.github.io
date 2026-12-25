@@ -33,8 +33,6 @@ jobs:
       - name: Prepare licensed WebKitty host
         working-directory: source
         run: |
-          mkdir -p dist/xp-dashboard
-          cp -a index.html assets vendor/wobkot dist/xp-dashboard/
           cp -a vendor/webkitty/. dist/
           rm -f dist/CNAME
           test ! -e dist/CNAME
