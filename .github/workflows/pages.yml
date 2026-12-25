@@ -82,6 +82,9 @@ jobs:
           set_meta(r'<meta\s+property=["\']og:description["\'][^>]*>', '<meta property="og:description" content="' + description + '">', '<meta property="og:description" content="' + description + '">')
           set_meta(r'<meta\s+name=["\']twitter:title["\'][^>]*>', '<meta name="twitter:title" content="XP WOBKOT">', '<meta name="twitter:title" content="XP WOBKOT">')
           set_meta(r'<meta\s+name=["\']twitter:description["\'][^>]*>', '<meta name="twitter:description" content="' + description + '">', '<meta name="twitter:description" content="' + description + '">')
+          set_meta(r'<meta\s+property=["\']og:site_name["\'][^>]*>', '<meta property="og:site_name" content="XP WOBKOT">', '<meta property="og:site_name" content="XP WOBKOT">')
+          set_meta(r'<meta\s+name=["\']twitter:card["\'][^>]*>', '<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary">')
+          # Force the public preview identity to XP WOBKOT only.
           import re
           html = re.sub(r">(\s*[^<>]*?)WebKitty([^<>]*?\s*<)", lambda m: ">" + m.group(1) + "XPWOBKOT" + m.group(2), html)
           html = re.sub(r"""((?:aria-label|title)=["'][^"']*)WebKitty([^"']*["'])""", lambda m: m.group(1) + "XPWOBKOT" + m.group(2), html)
