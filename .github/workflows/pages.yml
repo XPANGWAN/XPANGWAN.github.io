@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: XPANGWAN/XP-WOBKOT
-          ref: 7a11c2f64f2b08880070fe6560f1461edbf10d96
+          ref: ccfa96b25d44157a36a3ebebb5b0c1fe3b5e9ddf
           path: source
           submodules: recursive
       - name: Configure Pages
