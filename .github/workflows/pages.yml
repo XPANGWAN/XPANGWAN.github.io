@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: XPANGWAN/XP-WOBKOT
-          ref: f30d2a509f8cee0d1423de8ba99d9cb5db5fe13e
+          ref: main
           path: source
           submodules: recursive
       - name: Configure Pages
@@ -70,7 +70,7 @@ jobs:
           if 'id="xp-wobkot-tab-title"' not in html:
               html = html.replace("</head>", title_guard + "\n</head>", 1)
           # Explicit social-preview metadata: Telegram and other crawlers often use OG/Twitter tags.
-          description = "XP WOBKOT — PS4 firmware support: 4.50–5.07 and 6.00–14.05. Exploit availability varies by firmware; 14.05 support is experimental."
+          description = "XP WOBKOT — PS4 host with firmware-specific exploit routes. WebKitty chains vary by firmware; Linux payload metadata includes 14.05, which does not imply a 14.05 jailbreak chain."
           def set_meta(pattern, replacement, tag):
               global html
               if re.search(pattern, html, flags=re.I):
