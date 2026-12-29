@@ -70,7 +70,7 @@ jobs:
           if 'id="xp-wobkot-tab-title"' not in html:
               html = html.replace("</head>", title_guard + "\n</head>", 1)
           # Explicit social-preview metadata: Telegram and other crawlers often use OG/Twitter tags.
-          description = "XP WOBKOT — PS4 host synced with current WebKitty updates, including the 14.05 Exlpo browser-exploit route."
+          description = "XP WOBKOT — PS4 host synced with the latest WebKitty updates, including Italian language support, refreshed offline cache manifests and connection status."
           def set_meta(pattern, replacement, tag):
               global html
               if re.search(pattern, html, flags=re.I):
