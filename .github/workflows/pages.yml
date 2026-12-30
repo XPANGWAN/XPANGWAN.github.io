@@ -394,15 +394,15 @@ jobs:
               if not jb_path.exists():
                   raise SystemExit(f"Expected WebKitty jailbreak entrypoint is missing: {jb_path}")
               js = jb_path.read_text(encoding="utf-8")
-              pattern = r"(cleanUp\\(\\);\\s*)(payloadPath\\s*=\\s*storage\\.session\\.getString\\('payload_path',\\s*null\\);)"
-              replacement = r"""\\1
+              pattern = r"(cleanUp\(\);\s*)(payloadPath\s*=\s*storage\.session\.getString\('payload_path',\s*null\);)"
+              replacement = r"""\1
           // XPWOBKOT: lower the browser DOM footprint on PS4 11.00.
           if (String(getPs4FwVersion()) === "11.00") {
             user.bareboneJB = true;
             storage.set('bareboneJB', true);
           }
 
-          \\2"""
+          \2"""
               js, count = re.subn(pattern, replacement, js, count=1)
               if count != 1:
                   raise SystemExit(f"Could not safely enable Barebone mode for PS4 11.00 in {filename}")
