@@ -1,5 +1,7 @@
 name: Deploy XP WOBKOT at root domain
 
+# Rebuild trigger: sync the root host with XP WOBKOT's current WebKitty source and XP theme.
+
 on:
   push:
     branches: [main]
